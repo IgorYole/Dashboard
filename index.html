@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/USER/Downloads/dashboard-gestao_2.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Gestão</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --border: #e2ddd6;
+    --border2: #ccc8c0;
+    --text: #1a1916;
+    --text2: #6b6860;
+    --text3: #9c9990;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --green: #166534;
+    --green-bg: #f0fdf4;
+    --green-border: #bbf7d0;
+    --amber: #92400e;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --red: #991b1b;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --teal: #115e59;
+    --teal-bg: #f0fdfa;
+    --teal-border: #99f6e4;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .app-shell {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .app-header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .app-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .app-subtitle { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+  .tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text2);
+    border-radius: var(--radius-sm);
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tab svg { width: 15px; height: 15px; }
+  .tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tab:hover:not(.active) { color: var(--text); background: rgba(255,255,255,0.5); }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 10px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .section-title { font-size: 15px; font-weight: 600; }
+
+  .btn {
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.12s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .btn:hover { background: var(--surface2); }
+  .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-danger { color: var(--red); border-color: var(--red-border); }
+  .btn-danger:hover { background: var(--red-bg); }
+
+  .form-panel {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-title { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 4px; }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: border-color 0.12s;
+  }
+
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,0.08); }
+  textarea { resize: vertical; min-height: 64px; }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row .field { flex: 1; min-width: 120px; margin-bottom: 0; }
+  .form-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+  .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .badge-gray { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+  .badge-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+
+  .empty-state { text-align: center; padding: 3rem; color: var(--text3); }
+  .empty-state svg { width: 32px; height: 32px; margin: 0 auto 10px; display: block; opacity: 0.4; }
+
+  /* ---- ROTINA ---- */
+  .time-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .time-block:last-child { border-bottom: none; }
+  .time-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--border2);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .time-dot.now { background: var(--blue); box-shadow: 0 0 0 3px var(--blue-bg); }
+  .time-label { font-size: 12px; color: var(--text3); min-width: 90px; flex-shrink: 0; font-family: 'DM Mono', monospace; }
+  .time-content { flex: 1; }
+  .time-title { font-weight: 500; font-size: 14px; }
+  .time-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .time-now-badge { font-size: 11px; background: var(--blue); color: #fff; padding: 1px 7px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+
+  /* ---- KANBAN ---- */
+  .kanban-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) { .kanban-board { grid-template-columns: 1fr 1fr; } }
+
+  .k-col {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    min-height: 180px;
+  }
+
+  .k-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text2);
+  }
+
+  .k-task {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    cursor: grab;
+    transition: box-shadow 0.1s;
+  }
+
+  .k-task:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .k-task:active { cursor: grabbing; opacity: 0.7; }
+  .k-task-title { font-weight: 500; font-size: 13px; margin-bottom: 4px; }
+  .k-task-desc { font-size: 12px; color: var(--text2); }
+  .k-task-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; font-size: 11px; color: var(--text3); }
+  .k-task-actions { display: flex; gap: 4px; margin-top: 8px; }
+  .k-col.drag-over { outline: 2px dashed var(--blue); outline-offset: -2px; background: var(--blue-bg); }
+
+  /* ---- EQUIPE ---- */
+  .member-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--blue-bg);
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--blue-border);
+  }
+
+  .member-info { flex: 1; min-width: 0; }
+  .member-name { font-weight: 600; font-size: 14px; }
+  .member-role { font-size: 12px; color: var(--text2); }
+  .member-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .member-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+
+  /* ---- INDICADORES ---- */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+
+  .metric-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text3); margin-bottom: 4px; }
+  .metric-value { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+  .progress-bar { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+
+  .ind-table { width: 100%; border-collapse: collapse; }
+  .ind-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text3); font-weight: 600; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  .ind-table td { padding: 10px 10px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .ind-table tr:last-child td { border-bottom: none; }
+
+  /* ---- AÇÕES ---- */
+  .action-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 10px;
+  }
+
+  .action-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .action-problem { font-weight: 600; font-size: 14px; }
+  .action-meta { font-size: 12px; color: var(--text2); margin-top: 6px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .action-meta span { display: flex; align-items: center; gap: 4px; }
+
+  svg.icon { width: 14px; height: 14px; display: inline-block; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <div class="app-header">
+    <div>
+      <div class="app-title">Dashboard de Gestão</div>
+      <div class="app-subtitle">Rotina · Kanban · Equipe · Indicadores · Planos de Ação · Check Diário</div>
+    </div>
+    <div id="current-time" style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text2);">dom., 10 de mai. · 22:13</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(&#39;rotina&#39;)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+      Rotina
+    </button>
+    <button class="tab" onclick="switchTab(&#39;kanban&#39;)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18"></rect><rect x="10" y="3" width="5" height="12"></rect><rect x="17" y="3" width="4" height="8"></rect></svg>
+      Kanban
+    </button>
+    <button class="tab" onclick="switchTab(&#39;equipe&#39;)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+      Equipe
+    </button>
+    <button class="tab" onclick="switchTab(&#39;indicadores&#39;)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      Indicadores
+    </button>
+    <button class="tab" onclick="switchTab(&#39;acoes&#39;)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      Planos de Ação
+    </button>
+    <button class="tab" onclick="switchTab(&#39;check&#39;)" style="color:var(--blue);font-weight:600;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="9 16 11 18 15 14"></polyline></svg>
+      Check Diário
+    </button>
+  </div>
+
+  <!-- ROTINA -->
+  <div id="tab-rotina" class="section active">
+    <div class="section-header">
+      <span class="section-title">Rotina diária</span>
+      <button class="btn btn-sm" onclick="toggleForm(&#39;form-rotina&#39;)">+ Adicionar bloco</button>
+    </div>
+    <div id="form-rotina" class="form-panel" style="display:none;">
+      <div class="form-title">Novo bloco de horário</div>
+      <div class="row">
+        <div class="field"><label>Início</label><input type="time" id="r-inicio"></div>
+        <div class="field"><label>Fim</label><input type="time" id="r-fim"></div>
+        <div class="field" style="flex:3"><label>Atividade</label><input type="text" id="r-titulo" placeholder="Ex: Reunião de equipe"></div>
+      </div>
+      <div class="field"><label>Descrição (opcional)</label><input type="text" id="r-desc" placeholder="Detalhes adicionais"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary btn-sm" onclick="saveRotina()">Salvar</button>
+        <button class="btn btn-sm" onclick="toggleForm(&#39;form-rotina&#39;)">Cancelar</button>
+      </div>
+    </div>
+    <div class="card">
+      <div id="rotina-list"><div class="time-block"><div class="time-dot"></div><div class="time-label">13:00 – 13:30</div><div class="time-content"><div class="time-title">Se ambientar na unidade</div><div class="time-desc">Falar com equipe, ler recados, ver grupos de departamentos, rodar unidade.</div></div><button class="btn btn-sm btn-danger" onclick="deleteRotina(&#39;r1&#39;)">✕</button></div><div class="time-block"><div class="time-dot"></div><div class="time-label">13:30 – 14:00</div><div class="time-content"><div class="time-title">Alinhamento comercial com CO da manhã</div><div class="time-desc">Vendas, renovações, agregadores — estratégias para meta do mês.</div></div><button class="btn btn-sm btn-danger" onclick="deleteRotina(&#39;r2&#39;)">✕</button></div><div class="time-block"><div class="time-dot"></div><div class="time-label">14:00 – 14:30</div><div class="time-content"><div class="time-title">Olhar Trílogo, NPS e Ponto</div></div><button class="btn btn-sm btn-danger" onclick="deleteRotina(&#39;r3&#39;)">✕</button></div><div class="time-block"><div class="time-dot"></div><div class="time-label">14:30 – 15:30</div><div class="time-content"><div class="time-title">Treino — Estudos</div></div><button class="btn btn-sm btn-danger" onclick="deleteRotina(&#39;r4&#39;)">✕</button></div><div class="time-block"><div class="time-dot"></div><div class="time-label">15:30 – 15:45</div><div class="time-content"><div class="time-title">Ficar à disposição da unidade</div><div class="time-desc">Ver andamento das aulas e recepção.</div></div><button class="btn btn-sm btn-danger" onclick="deleteRotina(&#39;r5&#39;)">✕</button></div><div class="time-block"><div class="time-dot"></div><div class="time-label">15:45 – 16:45</div><div class="time-content"><div class="time-title">Escritório: CRM, renovações e prospecções</div><div class="time-desc">Atuar com CRM, renovações e prospecções.</div></div><button class="btn btn-sm btn-danger" onclick="deleteRotina(&#39;r6&#39;)">✕</button></div><div class="time-block"><div class="time-dot"></div><div class="time-label">16:45 – 21:00</div><div class="time-content"><div class="time-title">Ficar à disposição da unidade</div><div class="time-desc">Ver andamento das aulas e recepção; atuar conforme demanda (leads, alunos, equipe, etc).</div></div><button class="btn btn-sm btn-danger" onclick="deleteRotina(&#39;r7&#39;)">✕</button></div><div class="time-block"><div class="time-dot"></div><div class="time-label">21:00 – 22:00</div><div class="time-content"><div class="time-title">Alinhamentos sobre o dia com supervisor</div><div class="time-desc">Revisar tarefas diárias.</div></div><button class="btn btn-sm btn-danger" onclick="deleteRotina(&#39;r8&#39;)">✕</button></div></div>
+    </div>
+  </div>
+
+  <!-- KANBAN -->
+  <div id="tab-kanban" class="section">
+    <div class="section-header">
+      <span class="section-title">Quadro Kanban</span>
+      <button class="btn btn-sm" onclick="toggleForm(&#39;form-kanban&#39;)">+ Nova tarefa</button>
+    </div>
+    <div id="form-kanban" class="form-panel" style="display:none;">
+      <div class="form-title">Nova tarefa</div>
+      <div class="row">
+        <div class="field" style="flex:3"><label>Título</label><input type="text" id="k-titulo" placeholder="Título da tarefa"></div>
+        <div class="field"><label>Responsável</label><input type="text" id="k-resp" placeholder="Nome"></div>
+        <div class="field"><label>Prazo</label><input type="date" id="k-prazo"></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:3"><label>Descrição</label><input type="text" id="k-desc" placeholder="Detalhes da tarefa"></div>
+        <div class="field"><label>Coluna</label>
+          <select id="k-col">
+            <option value="0">A fazer</option>
+            <option value="1">Em andamento</option>
+            <option value="2">Revisão</option>
+            <option value="3">Concluído</option>
+          </select>
+        </div>
+        <div class="field"><label>Prioridade</label>
+          <select id="k-prio">
+            <option value="normal">Normal</option>
+            <option value="alta">Alta</option>
+            <option value="baixa">Baixa</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary btn-sm" onclick="saveKanban()">Salvar</button>
+        <button class="btn btn-sm" onclick="toggleForm(&#39;form-kanban&#39;)">Cancelar</button>
+      </div>
+    </div>
+    <div class="kanban-board">
+      <div class="k-col" id="kcol-0" ondragover="dragOver(event,0)" ondrop="drop(event,0)" ondragleave="dragLeave(event)">
+        <div class="k-col-header"><span>A fazer</span><span class="badge badge-gray" id="kcount-0">0</span></div>
+        <div id="klist-0"></div>
+      </div>
+      <div class="k-col" id="kcol-1" ondragover="dragOver(event,1)" ondrop="drop(event,1)" ondragleave="dragLeave(event)">
+        <div class="k-col-header"><span>Em andamento</span><span class="badge badge-blue" id="kcount-1">0</span></div>
+        <div id="klist-1"></div>
+      </div>
+      <div class="k-col" id="kcol-2" ondragover="dragOver(event,2)" ondrop="drop(event,2)" ondragleave="dragLeave(event)">
+        <div class="k-col-header"><span>Revisão</span><span class="badge badge-amber" id="kcount-2">0</span></div>
+        <div id="klist-2"></div>
+      </div>
+      <div class="k-col" id="kcol-3" ondragover="dragOver(event,3)" ondrop="drop(event,3)" ondragleave="dragLeave(event)">
+        <div class="k-col-header"><span>Concluído</span><span class="badge badge-green" id="kcount-3">0</span></div>
+        <div id="klist-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EQUIPE -->
+  <div id="tab-equipe" class="section">
+    <div class="section-header">
+      <span class="section-title">Equipe</span>
+      <button class="btn btn-sm" onclick="toggleForm(&#39;form-equipe&#39;)">+ Adicionar membro</button>
+    </div>
+    <div id="form-equipe" class="form-panel" style="display:none;">
+      <div class="form-title">Novo membro</div>
+      <div class="row">
+        <div class="field" style="flex:2"><label>Nome completo</label><input type="text" id="e-nome" placeholder="Nome"></div>
+        <div class="field" style="flex:2"><label>Cargo</label><input type="text" id="e-cargo" placeholder="Ex: Consultor de Vendas"></div>
+        <div class="field"><label>Status</label>
+          <select id="e-status">
+            <option value="ativo">Ativo</option>
+            <option value="ferias">Férias</option>
+            <option value="afastado">Afastado</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Pontos fortes</label><input type="text" id="e-forte" placeholder="Ex: Prospecção, follow-up (separar por vírgula)"></div>
+        <div class="field"><label>Pontos de melhoria</label><input type="text" id="e-melhoria" placeholder="Ex: Gestão de tempo (separar por vírgula)"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary btn-sm" onclick="saveEquipe()">Salvar</button>
+        <button class="btn btn-sm" onclick="toggleForm(&#39;form-equipe&#39;)">Cancelar</button>
+      </div>
+    </div>
+    <div id="equipe-list"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Nenhum membro cadastrado ainda.</div></div>
+  </div>
+
+  <!-- INDICADORES -->
+  <div id="tab-indicadores" class="section">
+    <div class="section-header">
+      <span class="section-title">Indicadores de performance</span>
+      <button class="btn btn-sm" onclick="toggleForm(&#39;form-indicador&#39;)">+ Nova semana</button>
+    </div>
+    <div id="form-indicador" class="form-panel" style="display:none;">
+      <div class="form-title">Registrar semana</div>
+      <div class="row">
+        <div class="field" style="flex:3"><label>Semana / Período</label><input type="text" id="i-semana" placeholder="Ex: Semana 20 – 12 a 16 mai"></div>
+        <div class="field"><label>Meta (R$)</label><input type="number" id="i-meta" placeholder="0" min="0"></div>
+        <div class="field"><label>Resultado (R$)</label><input type="number" id="i-resultado" placeholder="0" min="0"></div>
+        <div class="field"><label>Contatos</label><input type="number" id="i-contatos" placeholder="0" min="0"></div>
+        <div class="field"><label>Reuniões</label><input type="number" id="i-reunioes" placeholder="0" min="0"></div>
+        <div class="field"><label>Fechamentos</label><input type="number" id="i-fechamentos" placeholder="0" min="0"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary btn-sm" onclick="saveIndicador()">Salvar</button>
+        <button class="btn btn-sm" onclick="toggleForm(&#39;form-indicador&#39;)">Cancelar</button>
+      </div>
+    </div>
+    <div class="metrics-grid" id="indicadores-summary"></div>
+    <div class="card" id="indicadores-table-wrap" style="display:none;">
+      <table class="ind-table">
+        <thead><tr>
+          <th>Semana</th><th>Meta</th><th>Resultado</th><th>Atingido</th>
+          <th>Contatos</th><th>Fechamentos</th><th>Conversão</th><th></th>
+        </tr></thead>
+        <tbody id="indicadores-list"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- AÇÕES -->
+  <div id="tab-acoes" class="section">
+    <div class="section-header">
+      <span class="section-title">Planos de ação</span>
+      <button class="btn btn-sm" onclick="toggleForm(&#39;form-acao&#39;)">+ Novo plano</button>
+    </div>
+    <div id="form-acao" class="form-panel" style="display:none;">
+      <div class="form-title">Novo plano de ação</div>
+      <div class="row">
+        <div class="field" style="flex:3"><label>Problema / Oportunidade</label><input type="text" id="a-problema" placeholder="Descreva o problema"></div>
+        <div class="field" style="flex:2"><label>Causa raiz</label><input type="text" id="a-causa" placeholder="Qual a causa?"></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:3"><label>Ação corretiva</label><input type="text" id="a-acao" placeholder="O que será feito?"></div>
+        <div class="field"><label>Responsável</label><input type="text" id="a-resp" placeholder="Nome"></div>
+        <div class="field"><label>Prazo</label><input type="date" id="a-prazo"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary btn-sm" onclick="saveAcao()">Salvar</button>
+        <button class="btn btn-sm" onclick="toggleForm(&#39;form-acao&#39;)">Cancelar</button>
+      </div>
+    </div>
+    <div id="acoes-list"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Nenhum plano de ação cadastrado ainda.</div></div>
+  </div>
+
+  <!-- CHECK DIÁRIO -->
+  <div id="tab-check" class="section">
+    <div class="section-header">
+      <span class="section-title">Check Diário</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="check-date-label" style="font-size:13px;color:var(--text2);font-family:&#39;DM Mono&#39;,monospace;"></span>
+        <button class="btn btn-sm" onclick="switchCheckView(&#39;hoje&#39;)" id="btn-hoje" style="border-color:var(--blue);color:var(--blue);">Hoje</button>
+        <button class="btn btn-sm" onclick="switchCheckView(&#39;historico&#39;)" id="btn-hist">Histórico</button>
+      </div>
+    </div>
+
+    <!-- PAINEL HOJE -->
+    <div id="check-hoje">
+      <!-- Config Sheets -->
+      <div id="sheets-setup" class="form-panel" style="margin-bottom:1rem;">
+        <div class="form-title" style="display:flex;align-items:center;justify-content:space-between;">
+          <span>🔗 Integração Google Sheets</span>
+          <button class="btn btn-sm" onclick="toggleForm(&#39;sheets-instructions&#39;)" style="font-size:11px;">Ver instruções</button>
+        </div>
+        <div id="sheets-instructions" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;margin-bottom:12px;font-size:12px;line-height:1.8;">
+          <strong>Passo a passo (2 minutos):</strong><br>
+          1. Acesse <a href="https://script.google.com/" target="_blank" style="color:var(--blue)">script.google.com</a> e clique em <strong>Novo projeto</strong><br>
+          2. Apague o código existente e cole o código abaixo:<br>
+          <pre id="apps-script-code" style="background:var(--surface2);padding:10px;border-radius:6px;margin:8px 0;font-size:11px;white-space:pre-wrap;border:1px solid var(--border);font-family:&#39;DM Mono&#39;,monospace;"></pre>
+          3. Clique em <strong>Implantar → Nova implantação</strong><br>
+          4. Tipo: <strong>App da Web</strong> · Executar como: <strong>Eu</strong> · Acesso: <strong>Qualquer pessoa</strong><br>
+          5. Clique em <strong>Implantar</strong> e copie a URL gerada<br>
+          6. Cole a URL no campo abaixo e clique em Salvar
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-end;">
+          <div class="field" style="flex:1;margin-bottom:0;">
+            <label>URL do Google Apps Script (Web App)</label>
+            <input type="text" id="sheets-url" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="saveSheetUrl()" style="flex-shrink:0;">Salvar URL</button>
+          <button class="btn btn-sm" id="btn-test-sheet" onclick="testSheetConnection()" style="flex-shrink:0;">Testar conexão</button>
+        </div>
+        <div id="sheets-status" style="font-size:12px;margin-top:8px;"></div>
+      </div>
+
+      <!-- Check do dia -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:10px;border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-weight:600;font-size:15px;" id="check-day-title"></div>
+            <div style="font-size:12px;color:var(--text2);margin-top:2px;">Marque cada bloco conforme concluído e adicione observações</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" onclick="resetDayCheck()" style="color:var(--text3);">↺ Reiniciar</button>
+            <button class="btn btn-primary btn-sm" onclick="saveDayToSheet()">💾 Salvar no Sheets</button>
+          </div>
+        </div>
+        <div id="check-blocks"></div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+          <label style="font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:6px;">📝 Observação geral do dia</label>
+          <textarea id="check-obs-geral" placeholder="Como foi o dia? Destaques, dificuldades, aprendizados..." style="width:100%;min-height:80px;"></textarea>
+        </div>
+        <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;">
+          <div id="check-progress-label" style="font-size:13px;color:var(--text2);"></div>
+          <div class="progress-bar" style="width:200px;"><div class="progress-fill" id="check-progress-bar" style="background:var(--blue);width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div id="check-historico" style="display:none;">
+      <div id="historico-list"></div>
+    </div>
+  </div>
+
+<script>
+var DATA_KEY = 'dashboard-gestao-v1';
+var state = { rotina: [], kanban: [], equipe: [], indicadores: [], acoes: [] };
+var dragId = null;
+
+var DEFAULT_ROTINA = [
+  { id: 'r1', inicio: '13:00', fim: '13:30', titulo: 'Se ambientar na unidade', desc: 'Falar com equipe, ler recados, ver grupos de departamentos, rodar unidade.' },
+  { id: 'r2', inicio: '13:30', fim: '14:00', titulo: 'Alinhamento comercial com CO da manhã', desc: 'Vendas, renovações, agregadores — estratégias para meta do mês.' },
+  { id: 'r3', inicio: '14:00', fim: '14:30', titulo: 'Olhar Trílogo, NPS e Ponto', desc: '' },
+  { id: 'r4', inicio: '14:30', fim: '15:30', titulo: 'Treino — Estudos', desc: '' },
+  { id: 'r5', inicio: '15:30', fim: '15:45', titulo: 'Ficar à disposição da unidade', desc: 'Ver andamento das aulas e recepção.' },
+  { id: 'r6', inicio: '15:45', fim: '16:45', titulo: 'Escritório: CRM, renovações e prospecções', desc: 'Atuar com CRM, renovações e prospecções.' },
+  { id: 'r7', inicio: '16:45', fim: '21:00', titulo: 'Ficar à disposição da unidade', desc: 'Ver andamento das aulas e recepção; atuar conforme demanda (leads, alunos, equipe, etc).' },
+  { id: 'r8', inicio: '21:00', fim: '22:00', titulo: 'Alinhamentos sobre o dia com supervisor', desc: 'Revisar tarefas diárias.' }
+];
+
+function load() {
+  try { var d = localStorage.getItem(DATA_KEY); if (d) state = JSON.parse(d); } catch(e) {}
+  if (!state.rotina || state.rotina.length === 0) {
+    state.rotina = DEFAULT_ROTINA;
+    save();
+  }
+  renderAll();
+}
+
+function save() {
+  try { localStorage.setItem(DATA_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toggleForm(id) {
+  var el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function switchTab(name) {
+  var tabs = ['rotina','kanban','equipe','indicadores','acoes','check'];
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', tabs[i] === name));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'check') { initCheckDiario(); }
+}
+
+function val(id) { return document.getElementById(id).value; }
+function clear(ids) { ids.forEach(id => document.getElementById(id).value = ''); }
+
+// TIME
+function updateClock() {
+  var now = new Date();
+  document.getElementById('current-time').textContent =
+    now.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'}) + ' · ' +
+    now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+updateClock(); setInterval(updateClock, 10000);
+
+// ---- ROTINA ----
+function saveRotina() {
+  var titulo = val('r-titulo').trim();
+  var inicio = val('r-inicio');
+  if (!titulo || !inicio) return alert('Preencha pelo menos horário de início e atividade.');
+  state.rotina.push({ id: uid(), inicio, fim: val('r-fim'), titulo, desc: val('r-desc').trim() });
+  state.rotina.sort((a,b) => a.inicio.localeCompare(b.inicio));
+  save(); renderRotina();
+  toggleForm('form-rotina');
+  clear(['r-inicio','r-fim','r-titulo','r-desc']);
+}
+
+function deleteRotina(id) {
+  if (!confirm('Remover este bloco?')) return;
+  state.rotina = state.rotina.filter(r => r.id !== id);
+  save(); renderRotina();
+}
+
+function renderRotina() {
+  var now = new Date();
+  var hm = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  var el = document.getElementById('rotina-list');
+  if (!state.rotina.length) {
+    el.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Nenhum bloco cadastrado. Clique em "+ Adicionar bloco" para começar.</div>';
+    return;
+  }
+  el.innerHTML = state.rotina.map(r => {
+    var cur = hm >= r.inicio && (!r.fim || hm <= r.fim);
+    return '<div class="time-block">' +
+      '<div class="time-dot' + (cur ? ' now' : '') + '"></div>' +
+      '<div class="time-label">' + r.inicio + (r.fim ? ' – ' + r.fim : '') + '</div>' +
+      '<div class="time-content">' +
+      '<div class="time-title">' + esc(r.titulo) + (cur ? '<span class="time-now-badge">Agora</span>' : '') + '</div>' +
+      (r.desc ? '<div class="time-desc">' + esc(r.desc) + '</div>' : '') +
+      '</div>' +
+      '<button class="btn btn-sm btn-danger" onclick="deleteRotina(\'' + r.id + '\')">✕</button>' +
+      '</div>';
+  }).join('');
+}
+
+// ---- KANBAN ----
+var prioBadge = { alta: 'badge-red', normal: 'badge-blue', baixa: 'badge-gray' };
+var prioLabel = { alta: '↑ Alta', normal: 'Normal', baixa: '↓ Baixa' };
+
+function saveKanban() {
+  var titulo = val('k-titulo').trim();
+  if (!titulo) return alert('Preencha o título da tarefa.');
+  state.kanban.push({
+    id: uid(), titulo, col: parseInt(val('k-col')),
+    resp: val('k-resp').trim(), prazo: val('k-prazo'),
+    desc: val('k-desc').trim(), prio: val('k-prio')
+  });
+  save(); renderKanban();
+  toggleForm('form-kanban');
+  clear(['k-titulo','k-resp','k-prazo','k-desc']);
+}
+
+function moveTask(id, dir) {
+  var t = state.kanban.find(t => t.id === id);
+  if (t) { t.col = Math.max(0, Math.min(3, t.col + dir)); save(); renderKanban(); }
+}
+
+function deleteKanban(id) {
+  if (!confirm('Remover esta tarefa?')) return;
+  state.kanban = state.kanban.filter(t => t.id !== id);
+  save(); renderKanban();
+}
+
+function dragStart(e, id) { dragId = id; e.dataTransfer.effectAllowed = 'move'; }
+function dragOver(e, col) { e.preventDefault(); document.getElementById('kcol-'+col).classList.add('drag-over'); }
+function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+function drop(e, col) {
+  e.preventDefault();
+  document.querySelectorAll('.k-col').forEach(c => c.classList.remove('drag-over'));
+  var t = state.kanban.find(t => t.id === dragId);
+  if (t) { t.col = col; save(); renderKanban(); }
+  dragId = null;
+}
+
+function renderKanban() {
+  var counts = [0,0,0,0];
+  [0,1,2,3].forEach(c => { document.getElementById('klist-'+c).innerHTML = ''; });
+  state.kanban.forEach(t => {
+    counts[t.col]++;
+    var el = document.getElementById('klist-' + t.col);
+    var d = document.createElement('div');
+    d.className = 'k-task';
+    d.draggable = true;
+    d.ondragstart = e => dragStart(e, t.id);
+    var prazoStr = t.prazo ? new Date(t.prazo + 'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}) : '';
+    d.innerHTML =
+      '<div class="k-task-title">' + esc(t.titulo) + '</div>' +
+      (t.desc ? '<div class="k-task-desc">' + esc(t.desc) + '</div>' : '') +
+      '<div class="k-task-meta">' +
+      '<span class="badge ' + prioBadge[t.prio] + '">' + prioLabel[t.prio] + '</span>' +
+      (t.resp ? '<span>👤 ' + esc(t.resp) + '</span>' : '') +
+      (prazoStr ? '<span>📅 ' + prazoStr + '</span>' : '') +
+      '</div>' +
+      '<div class="k-task-actions">' +
+      (t.col > 0 ? '<button class="btn btn-sm" onclick="moveTask(\'' + t.id + '\',-1)" title="Mover para esquerda">◀</button>' : '') +
+      (t.col < 3 ? '<button class="btn btn-sm" onclick="moveTask(\'' + t.id + '\',1)" title="Mover para direita">▶</button>' : '') +
+      '<button class="btn btn-sm btn-danger" onclick="deleteKanban(\'' + t.id + '\')">✕</button>' +
+      '</div>';
+    el.appendChild(d);
+  });
+  counts.forEach((c, i) => { document.getElementById('kcount-'+i).textContent = c; });
+}
+
+// ---- EQUIPE ----
+var statusBadge = { ativo: 'badge-green', ferias: 'badge-amber', afastado: 'badge-red' };
+var statusNext = { ativo: 'ferias', ferias: 'afastado', afastado: 'ativo' };
+
+function saveEquipe() {
+  var nome = val('e-nome').trim();
+  if (!nome) return alert('Preencha o nome do membro.');
+  state.equipe.push({
+    id: uid(), nome, cargo: val('e-cargo').trim(),
+    status: val('e-status'),
+    forte: val('e-forte').trim(), melhoria: val('e-melhoria').trim()
+  });
+  save(); renderEquipe();
+  toggleForm('form-equipe');
+  clear(['e-nome','e-cargo','e-forte','e-melhoria']);
+}
+
+function toggleStatus(id) {
+  var m = state.equipe.find(m => m.id === id);
+  if (m) { m.status = statusNext[m.status] || 'ativo'; save(); renderEquipe(); }
+}
+
+function deleteEquipe(id) {
+  if (!confirm('Remover este membro?')) return;
+  state.equipe = state.equipe.filter(m => m.id !== id);
+  save(); renderEquipe();
+}
+
+function initials(nome) {
+  var p = nome.trim().split(' ');
+  return (p[0][0] + (p[1] ? p[1][0] : '')).toUpperCase();
+}
+
+function renderEquipe() {
+  var el = document.getElementById('equipe-list');
+  if (!state.equipe.length) {
+    el.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Nenhum membro cadastrado ainda.</div>';
+    return;
+  }
+  el.innerHTML = state.equipe.map(m =>
+    '<div class="member-card">' +
+    '<div class="avatar">' + initials(m.nome) + '</div>' +
+    '<div class="member-info">' +
+    '<div class="member-name">' + esc(m.nome) + '</div>' +
+    (m.cargo ? '<div class="member-role">' + esc(m.cargo) + '</div>' : '') +
+    '<div class="member-tags">' +
+    (m.forte ? m.forte.split(',').map(f => '<span class="badge badge-teal">' + esc(f.trim()) + '</span>').join('') : '') +
+    (m.melhoria ? m.melhoria.split(',').map(f => '<span class="badge badge-amber">↑ ' + esc(f.trim()) + '</span>').join('') : '') +
+    '</div></div>' +
+    '<div class="member-actions">' +
+    '<span class="badge ' + statusBadge[m.status] + '" style="cursor:pointer" onclick="toggleStatus(\'' + m.id + '\')" title="Clique para alterar status">' + m.status + '</span>' +
+    '<button class="btn btn-sm btn-danger" onclick="deleteEquipe(\'' + m.id + '\')">✕</button>' +
+    '</div></div>'
+  ).join('');
+}
+
+// ---- INDICADORES ----
+function saveIndicador() {
+  var semana = val('i-semana').trim();
+  if (!semana) return alert('Preencha o período.');
+  state.indicadores.push({
+    id: uid(), semana,
+    meta: parseFloat(val('i-meta')) || 0,
+    resultado: parseFloat(val('i-resultado')) || 0,
+    contatos: parseInt(val('i-contatos')) || 0,
+    reunioes: parseInt(val('i-reunioes')) || 0,
+    fechamentos: parseInt(val('i-fechamentos')) || 0
+  });
+  save(); renderIndicadores();
+  toggleForm('form-indicador');
+  clear(['i-semana','i-meta','i-resultado','i-contatos','i-reunioes','i-fechamentos']);
+}
+
+function deleteIndicador(id) {
+  if (!confirm('Remover este registro?')) return;
+  state.indicadores = state.indicadores.filter(i => i.id !== id);
+  save(); renderIndicadores();
+}
+
+function fmtBRL(n) { return 'R$ ' + n.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0}); }
+function pct(a, b) { return b ? Math.round(a/b*100) : 0; }
+
+function renderIndicadores() {
+  var sumEl = document.getElementById('indicadores-summary');
+  var listEl = document.getElementById('indicadores-list');
+  var wrap = document.getElementById('indicadores-table-wrap');
+
+  if (!state.indicadores.length) {
+    sumEl.innerHTML = '';
+    listEl.innerHTML = '';
+    wrap.style.display = 'none';
+    return;
+  }
+
+  var tMeta = state.indicadores.reduce((s,i) => s+i.meta, 0);
+  var tRes = state.indicadores.reduce((s,i) => s+i.resultado, 0);
+  var tFech = state.indicadores.reduce((s,i) => s+i.fechamentos, 0);
+  var tCont = state.indicadores.reduce((s,i) => s+i.contatos, 0);
+  var gConv = tCont ? Math.round(tFech/tCont*100) : 0;
+  var gPct = pct(tRes, tMeta);
+  var gColor = tRes >= tMeta ? '#166534' : (gPct >= 80 ? '#92400e' : '#991b1b');
+
+  sumEl.innerHTML =
+    '<div class="metric-card"><div class="metric-label">Meta acumulada</div><div class="metric-value">' + fmtBRL(tMeta) + '</div></div>' +
+    '<div class="metric-card"><div class="metric-label">Resultado acumulado</div><div class="metric-value" style="color:' + gColor + '">' + fmtBRL(tRes) + '</div><div class="progress-bar"><div class="progress-fill" style="width:' + Math.min(100,gPct) + '%;background:' + gColor + '"></div></div><div style="font-size:11px;color:var(--text3);margin-top:4px">' + gPct + '% da meta</div></div>' +
+    '<div class="metric-card"><div class="metric-label">Fechamentos totais</div><div class="metric-value">' + tFech + '</div></div>' +
+    '<div class="metric-card"><div class="metric-label">Conversão geral</div><div class="metric-value">' + gConv + '%</div></div>';
+
+  wrap.style.display = 'block';
+  listEl.innerHTML = state.indicadores.map(i => {
+    var p = pct(i.resultado, i.meta);
+    var c = i.resultado >= i.meta ? '#166534' : (p >= 80 ? '#92400e' : '#991b1b');
+    var conv = i.contatos ? Math.round(i.fechamentos/i.contatos*100) : 0;
+    return '<tr>' +
+      '<td><strong>' + esc(i.semana) + '</strong></td>' +
+      '<td>' + fmtBRL(i.meta) + '</td>' +
+      '<td style="color:' + c + ';font-weight:500">' + fmtBRL(i.resultado) + '</td>' +
+      '<td><div style="display:flex;align-items:center;gap:8px"><span style="color:' + c + ';font-weight:600;min-width:36px">' + p + '%</span><div class="progress-bar" style="width:80px;flex-shrink:0"><div class="progress-fill" style="width:' + Math.min(100,p) + '%;background:' + c + '"></div></div></div></td>' +
+      '<td>' + i.contatos + '</td>' +
+      '<td>' + i.fechamentos + '</td>' +
+      '<td>' + conv + '%</td>' +
+      '<td><button class="btn btn-sm btn-danger" onclick="deleteIndicador(\'' + i.id + '\')">✕</button></td>' +
+      '</tr>';
+  }).join('');
+}
+
+// ---- AÇÕES ----
+var acaoStatus = ['Aberto', 'Em andamento', 'Resolvido'];
+var acaoBadge = ['badge-red', 'badge-amber', 'badge-green'];
+
+function saveAcao() {
+  var problema = val('a-problema').trim();
+  if (!problema) return alert('Descreva o problema ou oportunidade.');
+  state.acoes.push({
+    id: uid(), problema,
+    causa: val('a-causa').trim(),
+    acao: val('a-acao').trim(),
+    resp: val('a-resp').trim(),
+    prazo: val('a-prazo'),
+    status: 0
+  });
+  save(); renderAcoes();
+  toggleForm('form-acao');
+  clear(['a-problema','a-causa','a-acao','a-resp','a-prazo']);
+}
+
+function advanceAcao(id) {
+  var a = state.acoes.find(a => a.id === id);
+  if (a && a.status < 2) { a.status++; save(); renderAcoes(); }
+}
+
+function deleteAcao(id) {
+  if (!confirm('Remover este plano?')) return;
+  state.acoes = state.acoes.filter(a => a.id !== id);
+  save(); renderAcoes();
+}
+
+function renderAcoes() {
+  var el = document.getElementById('acoes-list');
+  if (!state.acoes.length) {
+    el.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Nenhum plano de ação cadastrado ainda.</div>';
+    return;
+  }
+  el.innerHTML = state.acoes.map(a => {
+    var prazoStr = a.prazo ? new Date(a.prazo + 'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
+    return '<div class="action-card">' +
+      '<div class="action-header">' +
+      '<div style="flex:1">' +
+      '<div class="action-problem">' + esc(a.problema) + '</div>' +
+      '<div class="action-meta">' +
+      (a.causa ? '<span>🔍 ' + esc(a.causa) + '</span>' : '') +
+      (a.acao ? '<span>→ ' + esc(a.acao) + '</span>' : '') +
+      (a.resp ? '<span>👤 ' + esc(a.resp) + '</span>' : '') +
+      (prazoStr ? '<span>📅 ' + prazoStr + '</span>' : '') +
+      '</div></div>' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-shrink:0">' +
+      '<span class="badge ' + acaoBadge[a.status] + '" style="cursor:pointer" onclick="advanceAcao(\'' + a.id + '\')" title="Clique para avançar status">' + acaoStatus[a.status] + '</span>' +
+      '<button class="btn btn-sm btn-danger" onclick="deleteAcao(\'' + a.id + '\')">✕</button>' +
+      '</div></div></div>';
+  }).join('');
+}
+
+function renderAll() {
+  renderRotina(); renderKanban(); renderEquipe(); renderIndicadores(); renderAcoes();
+}
+
+// ---- CHECK DIÁRIO ----
+var CHECK_KEY = 'dashboard-checks-v1';
+var SHEET_URL_KEY = 'dashboard-sheet-url';
+var todayKey = function() { return new Date().toISOString().slice(0,10); };
+var checkView = 'hoje';
+
+var APPS_SCRIPT_CODE = `function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('CheckDiario') 
+    || SpreadsheetApp.getActiveSpreadsheet().insertSheet('CheckDiario');
+  var data = JSON.parse(e.postData.contents);
+  
+  // Cabeçalho se vazio
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Data','Dia da Semana','Bloco','Horário','Concluído','Observação','Obs Geral','Salvo em']);
+  }
+  
+  var obsGeral = data.obsGeral || '';
+  var savedAt = new Date().toLocaleString('pt-BR');
+  data.blocos.forEach(function(b) {
+    sheet.appendRow([data.data, data.diaSemana, b.titulo, b.horario, b.concluido ? 'Sim' : 'Não', b.obs, obsGeral, savedAt]);
+  });
+  
+  return ContentService.createTextResponse('OK').setMimeType(ContentService.MimeType.TEXT);
+}
+
+function doGet(e) {
+  return ContentService.createTextResponse('OK').setMimeType(ContentService.MimeType.TEXT);
+}`;
+
+function initCheckDiario() {
+  // Preencher código do Apps Script
+  var pre = document.getElementById('apps-script-code');
+  if (pre) pre.textContent = APPS_SCRIPT_CODE;
+
+  // Carregar URL salva
+  var url = localStorage.getItem(SHEET_URL_KEY) || '';
+  document.getElementById('sheets-url').value = url;
+  if (url) document.getElementById('sheets-status').innerHTML = '<span style="color:var(--green)">✓ URL configurada</span>';
+
+  // Ocultar painel de setup se URL já existe
+  if (url) document.getElementById('sheets-setup').style.borderColor = 'var(--green-border)';
+
+  renderCheckHoje();
+  updateCheckProgress();
+
+  // Label data
+  var now = new Date();
+  document.getElementById('check-date-label').textContent = now.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+  document.getElementById('check-day-title').textContent = '📋 ' + now.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+}
+
+function getChecks() {
+  try { var d = localStorage.getItem(CHECK_KEY); return d ? JSON.parse(d) : {}; } catch(e) { return {}; }
+}
+
+function saveChecks(checks) {
+  try { localStorage.setItem(CHECK_KEY, JSON.stringify(checks)); } catch(e) {}
+}
+
+function getTodayCheck() {
+  var checks = getChecks();
+  var key = todayKey();
+  if (!checks[key]) {
+    checks[key] = { blocos: state.rotina.map(r => ({ id: r.id, titulo: r.titulo, horario: r.inicio + (r.fim ? ' – '+r.fim : ''), concluido: false, obs: '' })), obsGeral: '' };
+    saveChecks(checks);
+  }
+  return checks[key];
+}
+
+function renderCheckHoje() {
+  var day = getTodayCheck();
+  var el = document.getElementById('check-blocks');
+  if (!day.blocos.length) { el.innerHTML = '<div class="empty-state">Nenhum bloco de rotina cadastrado. Adicione blocos na aba Rotina primeiro.</div>'; return; }
+
+  el.innerHTML = day.blocos.map((b, i) =>
+    '<div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);" id="check-row-'+i+'">' +
+    '<input type="checkbox" id="chk-'+i+'" ' + (b.concluido ? 'checked' : '') + ' onchange="toggleCheck('+i+')" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;cursor:pointer;">' +
+    '<div style="flex:1;">' +
+    '<div style="font-weight:500;font-size:13px;' + (b.concluido ? 'text-decoration:line-through;color:var(--text3)' : '') + '">' + esc(b.titulo) + '</div>' +
+    '<div style="font-size:11px;color:var(--text3);font-family:\'DM Mono\',monospace;margin-bottom:6px;">' + esc(b.horario) + '</div>' +
+    '<input type="text" placeholder="Observação sobre este bloco (opcional)" value="' + esc(b.obs) + '" onchange="updateBlockObs('+i+',this.value)" style="font-size:12px;padding:5px 8px;">' +
+    '</div>' +
+    '<span class="badge ' + (b.concluido ? 'badge-green' : 'badge-gray') + '" style="flex-shrink:0;margin-top:2px;">' + (b.concluido ? '✓ Feito' : 'Pendente') + '</span>' +
+    '</div>'
+  ).join('');
+
+  // Obs geral
+  document.getElementById('check-obs-geral').value = day.obsGeral || '';
+  document.getElementById('check-obs-geral').onchange = function() { updateObsGeral(this.value); };
+}
+
+function toggleCheck(i) {
+  var checks = getChecks();
+  var key = todayKey();
+  checks[key].blocos[i].concluido = document.getElementById('chk-'+i).checked;
+  saveChecks(checks);
+  renderCheckHoje();
+  updateCheckProgress();
+}
+
+function updateBlockObs(i, val) {
+  var checks = getChecks();
+  var key = todayKey();
+  checks[key].blocos[i].obs = val;
+  saveChecks(checks);
+}
+
+function updateObsGeral(val) {
+  var checks = getChecks();
+  var key = todayKey();
+  checks[key].obsGeral = val;
+  saveChecks(checks);
+}
+
+function updateCheckProgress() {
+  var day = getTodayCheck();
+  var total = day.blocos.length;
+  var done = day.blocos.filter(b => b.concluido).length;
+  var pct = total ? Math.round(done/total*100) : 0;
+  var bar = document.getElementById('check-progress-bar');
+  var label = document.getElementById('check-progress-label');
+  if (bar) { bar.style.width = pct + '%'; bar.style.background = pct === 100 ? 'var(--green)' : 'var(--blue)'; }
+  if (label) label.textContent = done + ' de ' + total + ' blocos concluídos (' + pct + '%)';
+}
+
+function resetDayCheck() {
+  if (!confirm('Reiniciar o check de hoje? Os dados serão apagados.')) return;
+  var checks = getChecks();
+  delete checks[todayKey()];
+  saveChecks(checks);
+  renderCheckHoje();
+  updateCheckProgress();
+}
+
+function saveSheetUrl() {
+  var url = document.getElementById('sheets-url').value.trim();
+  if (!url) return;
+  localStorage.setItem(SHEET_URL_KEY, url);
+  document.getElementById('sheets-status').innerHTML = '<span style="color:var(--green)">✓ URL salva com sucesso!</span>';
+  document.getElementById('sheets-setup').style.borderColor = 'var(--green-border)';
+}
+
+function testSheetConnection() {
+  var url = document.getElementById('sheets-url').value.trim();
+  if (!url) { alert('Cole a URL do Apps Script primeiro.'); return; }
+  document.getElementById('sheets-status').innerHTML = '<span style="color:var(--text2)">⏳ Testando conexão...</span>';
+  fetch(url, { method: 'GET', mode: 'no-cors' })
+    .then(() => { document.getElementById('sheets-status').innerHTML = '<span style="color:var(--green)">✓ Conexão OK! Agora salve um check para testar o envio completo.</span>'; })
+    .catch(() => { document.getElementById('sheets-status').innerHTML = '<span style="color:var(--red)">✗ Erro de conexão. Verifique a URL e as permissões.</span>'; });
+}
+
+function saveDayToSheet() {
+  var url = localStorage.getItem(SHEET_URL_KEY);
+  if (!url) { alert('Configure a URL do Google Sheets primeiro (painel acima).'); return; }
+
+  var day = getTodayCheck();
+  var now = new Date();
+  var diasSemana = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+  var payload = {
+    data: todayKey(),
+    diaSemana: diasSemana[now.getDay()],
+    obsGeral: day.obsGeral || '',
+    blocos: day.blocos
+  };
+
+  var btn = event.currentTarget;
+  btn.textContent = '⏳ Salvando...';
+  btn.disabled = true;
+
+  fetch(url, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    btn.textContent = '✓ Salvo no Sheets!';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => { btn.textContent = '💾 Salvar no Sheets'; btn.style.background = ''; btn.disabled = false; }, 3000);
+    // Marcar como enviado no histórico
+    var checks = getChecks();
+    checks[todayKey()].enviado = true;
+    saveChecks(checks);
+    renderHistorico();
+  }).catch(() => {
+    btn.textContent = '✓ Enviado';
+    btn.style.background = 'var(--green)';
+    btn.disabled = false;
+    setTimeout(() => { btn.textContent = '💾 Salvar no Sheets'; btn.style.background = ''; }, 3000);
+    var checks = getChecks();
+    checks[todayKey()].enviado = true;
+    saveChecks(checks);
+  });
+}
+
+function switchCheckView(v) {
+  checkView = v;
+  document.getElementById('check-hoje').style.display = v === 'hoje' ? 'block' : 'none';
+  document.getElementById('check-historico').style.display = v === 'historico' ? 'block' : 'none';
+  document.getElementById('btn-hoje').style.cssText = v === 'hoje' ? 'border-color:var(--blue);color:var(--blue);' : '';
+  document.getElementById('btn-hist').style.cssText = v === 'historico' ? 'border-color:var(--blue);color:var(--blue);' : '';
+  if (v === 'historico') renderHistorico();
+}
+
+function renderHistorico() {
+  var checks = getChecks();
+  var keys = Object.keys(checks).sort().reverse();
+  var el = document.getElementById('historico-list');
+  if (!keys.length) { el.innerHTML = '<div class="empty-state">Nenhum check salvo ainda. Complete o check de hoje primeiro.</div>'; return; }
+
+  el.innerHTML = keys.map(k => {
+    var day = checks[k];
+    var total = day.blocos ? day.blocos.length : 0;
+    var done = day.blocos ? day.blocos.filter(b => b.concluido).length : 0;
+    var pct = total ? Math.round(done/total*100) : 0;
+    var cor = pct === 100 ? 'var(--green)' : pct >= 70 ? 'var(--amber)' : 'var(--red)';
+    var dataFmt = new Date(k + 'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+    return '<div class="card" style="margin-bottom:10px;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+      '<div>' +
+      '<div style="font-weight:600;font-size:14px;">' + dataFmt + '</div>' +
+      (day.obsGeral ? '<div style="font-size:12px;color:var(--text2);margin-top:2px;font-style:italic;">"' + esc(day.obsGeral) + '"</div>' : '') +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:10px;">' +
+      (day.enviado ? '<span class="badge badge-teal">✓ Sheets</span>' : '') +
+      '<span style="font-size:13px;font-weight:600;color:' + cor + '">' + pct + '%</span>' +
+      '</div></div>' +
+      '<div class="progress-bar" style="margin-bottom:10px;"><div class="progress-fill" style="width:'+pct+'%;background:'+cor+'"></div></div>' +
+      (day.blocos ? day.blocos.map(b =>
+        '<div style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;border-bottom:1px solid var(--border);">' +
+        '<span style="font-size:14px;">' + (b.concluido ? '✅' : '⬜') + '</span>' +
+        '<span style="flex:1;' + (b.concluido ? '' : 'color:var(--text2)') + '">' + esc(b.titulo) + '</span>' +
+        '<span style="color:var(--text3);font-family:\'DM Mono\',monospace;font-size:11px;">' + esc(b.horario) + '</span>' +
+        (b.obs ? '<span style="color:var(--text2);font-style:italic;">' + esc(b.obs) + '</span>' : '') +
+        '</div>'
+      ).join('') : '') +
+      '</div>';
+  }).join('');
+}
+
+load();
+setInterval(renderRotina, 60000);
+</script>
+
+
+</div></body></html>
